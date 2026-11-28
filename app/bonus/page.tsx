@@ -1,80 +1,56 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DATA_UPDATED_AT, cities, getPlatform, programs } from "@/data/catalog.ts";
-import { AppTile } from "@/components/AppTile";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { SampleBadge } from "@/components/SampleBadge";
+import { DATA_UPDATED_AT, cities } from "@/data/catalog.ts";
+import { Arrow, BonusBoard, Closer, Footer, Sample, Topbar } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Bônus da semana para entregadores",
+  title: "Bônus da semana pra entregadores",
   description:
     "Quanto cada app de entrega está pagando de bônus pra quem começa em São Paulo, Rio de Janeiro e Belo Horizonte. Atualizado toda semana.",
 };
 
-const brl = (n: number) => `R$ ${n.toLocaleString("pt-BR")}`;
-const fmtDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR");
+const fmt = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR");
 
 export default function BonusPage() {
   return (
     <>
-      <section className="result-hero">
-        <Header />
-        <div className="wrap">
-          <span className="chip">
-            <span className="dot" aria-hidden="true" />
-            Atualizado em {fmtDate(DATA_UPDATED_AT)}
-          </span>
-          <h1>Bônus da semana.</h1>
+      <section className="phero">
+        <Topbar />
+        <div className="wrap phero__body">
+          <nav className="crumbs" aria-label="Você está em">
+            <Link href="/">Início</Link> / <span>Bônus da semana</span>
+          </nav>
+          <h1>Bônus da semana</h1>
           <p>Quanto cada app paga pra quem começa a entregar agora, cidade por cidade.</p>
           <div className="tags">
-            <SampleBadge />
+            <span className="tag tag--go">Atualizado em {fmt(DATA_UPDATED_AT)}</span>
+            <Sample />
           </div>
         </div>
       </section>
-      <main className="wrap" style={{ paddingBottom: 64 }}>
-        {cities.map((c) => {
-          const rows = programs
-            .filter((p) => p.city === c.slug)
-            .sort((a, b) => b.courierBonus - a.courierBonus);
-          return (
-            <section className="city-block" key={c.slug} aria-labelledby={`c-${c.slug}`}>
-              <h2 id={`c-${c.slug}`}>
-                {c.name} <span style={{ color: "var(--on-paper-muted)", fontSize: "0.6em" }}>{c.uf}</span>
+      <main className="wrap" style={{ paddingTop: 24, paddingBottom: 64, display: "grid", gap: 36 }}>
+        {cities.map((c) => (
+          <section key={c.slug} aria-labelledby={`c-${c.slug}`}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 12 }}>
+              <h2 id={`c-${c.slug}`} style={{ fontSize: 48 }}>
+                {c.name}
               </h2>
-              <div className="rows">
-                {rows.map((r) => {
-                  const p = getPlatform(r.platform)!;
-                  return (
-                    <div className="brow" key={r.platform}>
-                      <AppTile platform={p} />
-                      <div>
-                        <div className="brow__name">
-                          {p.name}
-                          {r.hot && <span className="hot">Em alta</span>}
-                        </div>
-                        <div className="brow__cond">{r.condition}</div>
-                      </div>
-                      <div className={r.courierBonus > 0 ? "brow__val" : "brow__val brow__val--none"}>
-                        {r.courierBonus > 0 ? brl(r.courierBonus) : "—"}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-          );
-        })}
-        <p style={{ marginTop: 28, fontSize: 14, color: "var(--on-paper-muted)" }}>
+              <Link href={`/cidades/${c.slug}`} style={{ fontWeight: 800, whiteSpace: "nowrap" }}>
+                Ver cidade →
+              </Link>
+            </div>
+            <BonusBoard city={c.slug} />
+          </section>
+        ))}
+        <p style={{ fontSize: 14, color: "var(--muted)" }}>
           Os valores são definidos pelos apps, mudam com frequência e podem ter regras extras. Confirme sempre no app
           antes de começar.
         </p>
-        <div style={{ marginTop: 24 }}>
-          <Link href="/quiz" className="btn btn--dark btn--block" style={{ maxWidth: 420 }}>
-            Descobrir o melhor combo pra mim <span className="arrow" aria-hidden="true">→</span>
-          </Link>
-        </div>
+        <Link href="/teste" className="btn btn--block" style={{ maxWidth: 440 }}>
+          Qual o melhor combo pra mim? <Arrow />
+        </Link>
       </main>
+      <Closer />
       <Footer />
     </>
   );

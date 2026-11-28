@@ -16,4 +16,4 @@ export function middleware(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/", "/quiz", "/bonus"] };
+export const config = { matcher: ["/((?!_next|img|r/|icon).*)"] };
