@@ -12,7 +12,7 @@
   --muted: #5c5850;
   --muted-ink: #a8a39a;
   --go: #19e27a;
-  --go-deep: #0a8f4a;
+  --go-deep: #077a3e;
   --line: #111111;
 
   --display: var(--font-display), "Arial Narrow", Impact, sans-serif;
@@ -321,7 +321,7 @@ h4 {
   padding-bottom: 34px;
 }
 .hero h1 {
-  font-size: clamp(64px, 19vw, 150px);
+  font-size: clamp(64px, 19vw, 128px);
   line-height: 0.84;
 }
 .hero h1 .go {
@@ -993,7 +993,11 @@ a.brow:hover {
   gap: 24px;
   margin: 30px 0;
 }
-.footer h4 {
+.footer__h {
+  font-family: var(--display);
+  font-weight: 850;
+  text-transform: uppercase;
+  line-height: 1;
   font-size: 20px;
   color: var(--white);
   margin-bottom: 10px;
@@ -1461,7 +1465,6 @@ a.brow:hover {
   .section {
     padding: 96px 0;
   }
-  .steps,
   .cities {
     grid-template-columns: repeat(3, 1fr);
   }

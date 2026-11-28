@@ -19,7 +19,7 @@ export function LogoMark() {
 
 export function Logo() {
   return (
-    <Link href="/" className="logo" aria-label="Corre Certo, página inicial">
+    <Link href="/" className="logo">
       <LogoMark />
       <span>
         Corre<em>Certo</em>
@@ -57,7 +57,7 @@ export function Footer() {
         <Logo />
         <div className="footer__cols">
           <div>
-            <h4>Apps</h4>
+            <p className="footer__h">Apps</p>
             <ul>
               {platforms.map((p) => (
                 <li key={p.slug}>
@@ -67,7 +67,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Cidades</h4>
+            <p className="footer__h">Cidades</p>
             <ul>
               {cities.map((c) => (
                 <li key={c.slug}>
@@ -80,7 +80,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Guias</h4>
+            <p className="footer__h">Guias</p>
             <ul>
               {guides.map((g) => (
                 <li key={g.slug}>
@@ -90,7 +90,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Corre Certo</h4>
+            <p className="footer__h">Corre Certo</p>
             <ul>
               <li>
                 <Link href="/teste">Fazer o teste</Link>
